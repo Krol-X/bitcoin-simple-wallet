@@ -1,0 +1,7 @@
+[
+  {
+    "label": "rake (rspec + rubocop)",
+    "command": "bundle exec rake",
+    "use_new_terminal": true
+  }
+]

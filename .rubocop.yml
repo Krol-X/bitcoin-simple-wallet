@@ -1,5 +1,7 @@
 AllCops:
-  TargetRubyVersion: 3.2
+  NewCops: disable
+  SuggestExtensions: false
+  TargetRubyVersion: 4.0.7
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes

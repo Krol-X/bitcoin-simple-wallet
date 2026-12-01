@@ -1,7 +1,7 @@
 services:
   wallet:
     build: .
-    image: sbtc-wallet
+    image: bitcoin-simple-wallet
     volumes:
       - ./storage:/app/storage
     stdin_open: true

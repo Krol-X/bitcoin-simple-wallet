@@ -7,8 +7,9 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY mise.toml Gemfile Gemfile.lock ./
-RUN mise trust && mise install && mise run deps
+COPY bin/setup ./bin/
+RUN mise trust && mise install && mise exec -- bin/setup
 
 COPY . .
 
-ENTRYPOINT ["mise", "exec", "--", "bundle", "exec", "ruby", "./bin/cli"]
+ENTRYPOINT ["mise", "exec", "--", "bundle", "exec", "ruby", "exe/bitcoin_simple_wallet"]

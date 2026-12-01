@@ -2,3 +2,5 @@
 # frozen_string_literal: true
 
 require "bitcoin_simple_wallet"
+
+exit BitcoinSimpleWallet::CLI.start(ARGV)

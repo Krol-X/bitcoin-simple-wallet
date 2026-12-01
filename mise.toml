@@ -13,15 +13,7 @@ run = ["git push -u origin HEAD",
        "gh pr create --fill --base main || true"]
 
 [tasks.pr-merge]
-description = "Wait for green CI, squash-merge, delete branch"
+description = "Check green CI, squash-merge, delete branch"
 run = ["gh pr checks --watch",
-       "gh pr merge --squash --delete-branch",
-       "git switch main && git pull"]
-
-[tasks.pr]
-description = "Simple flow: push, PR, wait CI, squash-merge"
-run = ["git push -u origin HEAD",
-       "gh pr create --fill --base main || true",
-       "gh pr checks --watch",
        "gh pr merge --squash --delete-branch",
        "git switch main && git pull"]

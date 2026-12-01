@@ -1,6 +1,6 @@
 [
   {
-    "label": "rake: spec + rubocop",
+    "label": "0 rake: spec + rubocop",
     "command": "bundle",
     "args": ["exec", "rake"],
     "use_new_terminal": true,
@@ -8,23 +8,16 @@
     "reveal": "always"
   },
   {
-    "label": "mise: push + open PR",
+    "label": "1 git: push -> open PR",
     "command": "mise",
     "args": ["run", "push-pr"],
     "use_new_terminal": true,
     "allow_concurrent_runs": false
   },
   {
-    "label": "mise: wait CI + squash-merge",
+    "label": "2 git: check CI -> squash-merge",
     "command": "mise",
     "args": ["run", "pr-merge"],
-    "use_new_terminal": true,
-    "allow_concurrent_runs": false
-  },
-  {
-    "label": "mise: PR (push -> CI -> merge)",
-    "command": "mise",
-    "args": ["run", "pr"],
     "use_new_terminal": true,
     "allow_concurrent_runs": false
   }

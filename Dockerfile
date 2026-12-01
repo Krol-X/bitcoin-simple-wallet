@@ -7,6 +7,7 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY mise.toml Gemfile Gemfile.lock ./
+COPY bin/setup ./bin/
 RUN mise trust && mise install && mise exec -- bin/setup
 
 COPY . .

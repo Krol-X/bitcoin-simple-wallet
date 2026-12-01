@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary = "A minimal Bitcoin signet wallet for the command line, with one-shot commands and an interactive mode"
   spec.homepage = "https://github.com/Krol-X/bitcoin-simple-wallet"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.2.0"
+  spec.required_ruby_version = ">= 4.0.7"
   # spec.metadata["allowed_push_host"] = ""
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/Krol-X/bitcoin-simple-wallet"

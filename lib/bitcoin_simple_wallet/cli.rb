@@ -4,7 +4,8 @@ require "optparse"
 
 module BitcoinSimpleWallet
   # Command line entry point: -a (account), -s ADDRESS AMOUNT (send), -h (help).
-  # Without flags prints a hint about the upcoming interactive mode.
+  #
+  # TODO: implenent interactive mode
   class CLI
     def self.start(argv = ARGV) = new(argv).start
 

@@ -6,27 +6,37 @@ module BitcoinSimpleWallet
   #
   # The wallet only ever spends UTXOs sent to its own first receiving
   # address, so the prevout scriptPubkey is the same for every input.
+  #
+  # Consumes a SendPlan (the "payment order" produced by the planning
+  # phase); the plan is read-only and carries everything that ends up
+  # on the wire.
   class TransactionBuilder
     def initialize(receiving:)
       @receiving = receiving
     end
 
-    def build_and_sign(selected:, amount_sats:, change_sats:, recipient_script:, change_script:)
+    def build_and_sign(plan:)
       input_script = p2wpkh_script(@receiving)
-      inputs = build_inputs(selected)
-      outputs = build_outputs(amount_sats, change_sats, recipient_script, change_script)
-
-      psbt = psbt(inputs, outputs)
-      psbt.inputs.each_with_index do |input, index|
-        input.witness_utxo = Bitcoin::TxOut.new(value: selected[index]["value"], script_pubkey: input_script)
-      end
-      sign_inputs!(psbt, selected, input_script)
+      psbt = unsigned_psbt(plan, input_script)
+      sign_inputs!(psbt, plan.selected, input_script)
 
       psbt.finalize!
       psbt.extract_tx.to_payload.bth # extract_tx verifies every signature
     end
 
     private
+
+    # Builds the unsigned PSBT for +plan+ with every input's prevout
+    # attached (witness_utxo), ready to be signed.
+    def unsigned_psbt(plan, input_script)
+      inputs = build_inputs(plan.selected)
+      outputs = build_outputs(plan.amount_sats, plan.change_sats, plan.recipient_script, plan.change_script)
+      psbt = psbt(inputs, outputs)
+      psbt.inputs.each_with_index do |input, index|
+        input.witness_utxo = Bitcoin::TxOut.new(value: plan.selected[index]["value"], script_pubkey: input_script)
+      end
+      psbt
+    end
 
     def p2wpkh_script(ext_key)
       Bitcoin::Script.to_p2wpkh(

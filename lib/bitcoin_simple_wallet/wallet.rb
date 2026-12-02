@@ -58,9 +58,7 @@ module BitcoinSimpleWallet
       raise Error, "amount must be at least #{UtxoSelector::DUST_SATS} sats" if amount_sats < UtxoSelector::DUST_SATS
 
       plan = build_plan(to, amount_sats, passphrase, fee_tier)
-      builder = TransactionBuilder.new(receiving: plan.receiving)
-      args = plan.to_h.slice(:selected, :amount_sats, :change_sats, :recipient_script, :change_script)
-      tx_hex = builder.build_and_sign(**args)
+      tx_hex = TransactionBuilder.new(receiving: plan.receiving).build_and_sign(plan: plan)
       @provider.broadcast(tx_hex).to_s.strip
     end
 
@@ -69,8 +67,6 @@ module BitcoinSimpleWallet
     def master(passphrase)
       @store.load(passphrase: passphrase)
     end
-
-    SendPlan = Data.define(:selected, :amount_sats, :change_sats, :recipient_script, :change_script, :receiving)
 
     def build_plan(to, amount_sats, passphrase, fee_tier)
       receiving, change = derive_wallet_keys(passphrase)

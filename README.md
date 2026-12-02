@@ -15,7 +15,7 @@ Layered, provider-agnostic design:
 - **CLI** (`exe/bitcoin_simple_wallet`) — option parsing, passphrase prompt, output. No business logic. No flags enters **Interactive** mode (`BitcoinSimpleWallet::Interactive`): a REPL with `balance` / `send` / `receive` / `help` / `quit`, where any unambiguous prefix works (`bal`, `sen`, `q`). The passphrase is read once per session and never written to disk.
 - **Wallet** (`BitcoinSimpleWallet::Wallet`) — facade the CLI talks to: key derivation (BIP-84, `m/84'/coin'/0'/0/0`), balance/UTXO delegation, send flow orchestration.
 - **Providers** (`Providers::Base`, `Providers::Esplora`) — read-only blockchain data and broadcast over an Esplora HTTP API (mempool.space by default, works with blockstream.info / self-hosted electrs). Fails fast with domain `Error`.
-- **Interactive** — `receive` renders an ASCII QR code (rqrcode gem, no block glyphs: safe on any terminal encoding).
+- **Interactive** — `receive` renders an ANSI QR code (rqrcode gem, no block glyphs: safe on any terminal encoding).
 - **Keys::Store** — the seed never touches disk in plaintext: first run generates a BIP-39 mnemonic (24 words, shown once), stored AES-256-GCM-encrypted in `storage/wallet.key` (mode 0600, PBKDF2-HMAC-SHA512, 210k rounds, via bitcoinrb `Bitcoin::Wallet::MasterKey`).
 - **TransactionBuilder / UtxoSelector / FeeRate** — UTXO selection (largest-first, dust-aware), fee tier pick (`hourFee`, sat/vB), PSBT signing (SIGHASH_ALL, native SegWit), broadcast via the provider. Driven by `SendPlan` — an immutable "payment order" between the pure planning phase and the bitcoinrb execution phase.
 - **Amount** — BTC↔sats parsing/formatting in Integer math only (no Float).
@@ -41,7 +41,7 @@ bundle exec ruby exe/bitcoin_simple_wallet -s ADDRESS 0.001 # send 0.001 sBTC (s
 bundle exec ruby exe/bitcoin_simple_wallet -h               # help
 ```
 
-Inside the REPL: `balance` (address + balance), `receive` (address + ASCII QR code),
+Inside the REPL: `balance` (address + balance), `receive` (address + ANSI QR code),
 `send [ADDRESS] [BTC]` (prompts for what's missing), `help`, `quit`.
 Any unambiguous command prefix works (`bal`, `sen`, `q`, ...). The passphrase
 is asked once at the start of the session.

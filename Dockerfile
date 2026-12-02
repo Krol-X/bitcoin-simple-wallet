@@ -6,8 +6,10 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY mise.toml Gemfile Gemfile.lock ./
+COPY mise.toml Gemfile Gemfile.lock bitcoin_simple_wallet.gemspec ./
 COPY bin/setup ./bin/
+
+COPY lib/bitcoin_simple_wallet/version.rb ./lib/bitcoin_simple_wallet/version.rb
 RUN mise trust && mise install && mise exec -- bin/setup
 
 COPY . .

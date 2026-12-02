@@ -6,11 +6,12 @@ require "stringio"
 # rubocop:disable Metrics/BlockLength
 RSpec.describe BitcoinSimpleWallet::CLI do
   subject(:run) do
-    described_class.new(argv, out: out, err: err, wallet: wallet).start
+    described_class.new(argv, out: out, err: err, input: input, wallet: wallet).start
   end
 
   let(:out) { StringIO.new }
   let(:err) { StringIO.new }
+  let(:input) { StringIO.new }
   let(:wallet) do
     instance_double(
       BitcoinSimpleWallet::Wallet,
@@ -25,10 +26,12 @@ RSpec.describe BitcoinSimpleWallet::CLI do
 
   context "with no flags" do
     let(:argv) { [] }
+    let(:input) { StringIO.new("quit\n") }
 
-    it "prints the interactive mode hint" do
+    it "enters interactive mode and exits 0" do
       expect { run }.to raise_error(SystemExit) { |e| expect(e.status).to eq(0) }
-      expect(out.string).to include("Interactive mode is under construction")
+      expect(out.string).to include("Interactive mode")
+      expect(out.string).to include("Bye.")
     end
   end
 

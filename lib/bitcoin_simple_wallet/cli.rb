@@ -3,16 +3,16 @@
 require "optparse"
 
 module BitcoinSimpleWallet
-  # Command line entry point: -a (account), -s ADDRESS AMOUNT (send), -h (help).
-  #
-  # TODO: implement interactive mode
+  # Command line entry point: no flags -> interactive mode;
+  # -a (account), -s ADDRESS AMOUNT (send), -h (help) one-shots.
   class CLI
     def self.start(argv = ARGV) = new(argv).start
 
-    def initialize(argv, out: $stdout, err: $stderr, wallet: nil)
+    def initialize(argv, out: $stdout, err: $stderr, input: $stdin, wallet: nil)
       @argv = argv.dup
       @out = out
       @err = err
+      @input = input
       @action = :repl
       @active_wallet = wallet
     end
@@ -32,7 +32,7 @@ module BitcoinSimpleWallet
       case @action
       when :account then show_account
       when :send    then send_command(rest)
-      else @out.puts "Interactive mode is under construction. Try -a, -s, or -h."
+      else Interactive.new(wallet: active_wallet, out: @out, err: @err, input: @input).run
       end
     end
 
@@ -49,7 +49,7 @@ module BitcoinSimpleWallet
 
     def parser
       @parser ||= OptionParser.new do |o|
-        o.banner = "Usage: bitcoin_simple_wallet [-a] [-s ADDRESS AMOUNT] [-h]"
+        o.banner = "Usage: bitcoin_simple_wallet [no flags: interactive mode] [-a] [-s ADDRESS AMOUNT] [-h]"
         o.on("-a", "--account", "Show address and balance") { @action = :account }
         o.on("-s", "--send",    "Send <ADDRESS> <AMOUNT> BTC") { @action = :send }
         o.on("-h", "--help",    "Show this help") do
@@ -73,13 +73,8 @@ module BitcoinSimpleWallet
       words = wallet.create_wallet!(passphrase: passphrase)
       @out.puts "Created a new wallet. Your recovery phrase (24 words) is below."
       @out.puts "Back it up NOW — it will NOT be shown again and cannot be recovered:"
-      @out.puts format_mnemonic(words)
+      @out.puts Mnemonic.format(words)
       @out.puts
-    end
-
-    def format_mnemonic(words)
-      numbered = words.each_with_index.map { |word, i| format("%<n>2d. %<word>s", n: i + 1, word: word) }
-      numbered.each_slice(4).map { |row| row.join("   ") }.join("\n")
     end
 
     # Lazily built so tests can inject a double via the wallet: argument.

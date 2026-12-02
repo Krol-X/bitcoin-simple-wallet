@@ -8,3 +8,6 @@ Style/StringLiterals:
 
 Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
+
+Layout/EndOfLine:
+  EnforcedStyle: lf

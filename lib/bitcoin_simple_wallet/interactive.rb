@@ -2,14 +2,10 @@
 
 module BitcoinSimpleWallet
   # Interactive mode (REPL), entered when the CLI runs with no flags.
-  #
-  # Commands may be abbreviated to any unambiguous prefix, in the spirit of
-  # Ruby's own method naming: +bal+ is +balance+, +q+ is +quit+. A token that
-  # matches several commands is rejected as ambiguous.
-  #
-  # The passphrase is read once per session (see Passphrase) and only lives
-  # in memory while the REPL is running; one-shot -a/-s commands are
-  # unaffected.
+  # Commands may be abbreviated to any unambiguous prefix, Ruby-style:
+  # +bal+ is +balance+, +q+ is +quit+.
+  # The passphrase is read once per session (see Passphrase); one-shot
+  # -a/-s commands are unaffected.
   class Interactive
     COMMANDS = %w[balance send receive help quit].freeze
     ALIASES = { "exit" => "quit" }.freeze
@@ -36,7 +32,7 @@ module BitcoinSimpleWallet
 
     private
 
-    # Prints the recovery phrase on first run, like the one-shot -a flow.
+    # Prints the recovery phrase on first run.
     def prepare_wallet
       return if @wallet.wallet_initialized?
 
@@ -47,8 +43,7 @@ module BitcoinSimpleWallet
       @out.puts
     end
 
-    # Reads and dispatches one line of input.
-    # @return [Boolean] false when the session is over
+    # @return [Boolean] false to end the session
     def run_once
       @out.print PROMPT
       line = @input.gets
@@ -76,7 +71,7 @@ module BitcoinSimpleWallet
       true
     end
 
-    # Expands a token to a canonical command, allowing unambiguous prefixes.
+    # Resolves unambiguous command prefixes.
     def resolve(token)
       return ALIASES[token] if ALIASES.key?(token)
 
@@ -94,8 +89,6 @@ module BitcoinSimpleWallet
       @out.puts "Balance: #{balance} sats (#{Amount.format_btc(balance)} BTC)"
     end
 
-    # Prints the receiving address and an ANSI QR code (forced white
-    # background, black modules) of it.
     def show_receive
       address = receiving_address
       @out.puts "Address: #{address}"

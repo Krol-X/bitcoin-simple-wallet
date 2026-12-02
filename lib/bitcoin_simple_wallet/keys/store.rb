@@ -41,7 +41,6 @@ module BitcoinSimpleWallet
         path
       end
 
-      # Decrypts the stored seed.
       # @return [Bitcoin::Wallet::MasterKey] a decrypted master key
       # @raise [Error] when the file is missing, the passphrase is wrong,
       #   or the payload is corrupted

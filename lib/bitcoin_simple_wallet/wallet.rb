@@ -45,14 +45,13 @@ module BitcoinSimpleWallet
       mnemonic
     end
 
-    # First receiving address (BIP-84, m/84'/coin'/0'/0/0).
+    # First receiving address: m/84'/coin'/0'/0/0.
     def receive_address(passphrase:)
       receiving = derive_key(master(passphrase), derivation_path(0))
       p2wpkh_address(receiving)
     end
 
-    # Builds, signs and broadcasts a P2WPKH transaction spending the wallet's
-    # UTXOs. Returns the broadcast transaction id.
+    # Builds, signs and broadcasts the P2WPKH transaction; returns its txid.
     def send_funds(to:, amount_sats:, passphrase:, fee_tier: "hourFee")
       raise Error, "amount_sats must be an Integer" unless amount_sats.is_a?(Integer)
       raise Error, "amount must be at least #{UtxoSelector::DUST_SATS} sats" if amount_sats < UtxoSelector::DUST_SATS

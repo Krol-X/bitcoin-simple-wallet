@@ -2,7 +2,8 @@ PATH
   remote: .
   specs:
     bitcoin_simple_wallet (0.1.0)
-      bitcoinrb (~> 1.15)
+      bitcoinrb (~> 1.16)
+      rqrcode (~> 3.0)
       zeitwerk (~> 2.8)
 
 GEM
@@ -29,6 +30,7 @@ GEM
       murmurhash3 (~> 0.1.7)
       secp256k1rb (= 0.8.1)
       siphash
+    chunky_png (1.4.0)
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
@@ -88,6 +90,10 @@ GEM
     regexp_parser (2.13.1)
     reline (0.7.0)
       io-console (~> 0.5)
+    rqrcode (3.2.0)
+      chunky_png (~> 1.0)
+      rqrcode_core (~> 2.0)
+    rqrcode_core (2.1.0)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -171,6 +177,7 @@ CHECKSUMS
   bip-schnorr (0.8.0) sha256=c5e455559c66933a079ab966c028e7964913056d4e8c6c2a9557493bd7f20d0d
   bitcoin_simple_wallet (0.1.0)
   bitcoinrb (1.16.0) sha256=8bc83d0d703fd8c65f823340045646082bc33d97bbadaaf5f1d69f7cd46acddc
+  chunky_png (1.4.0) sha256=89d5b31b55c0cf4da3cf89a2b4ebc3178d8abe8cbaf116a1dba95668502fdcfe
   debug (1.11.1) sha256=2e0b0ac6119f2207a6f8ac7d4a73ca8eb4e440f64da0a3136c30343146e952b6
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   dnsruby (1.73.0) sha256=39c00478371e7012fa9421dc0557a9fb9f339a30121fb62e75c5aacb79d1f11a
@@ -209,6 +216,8 @@ CHECKSUMS
   rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
   regexp_parser (2.13.1) sha256=5aedb6b7c35688f51e86eef17a15374dfd287c83f4ca644b2c5f3ec50a33b44b
   reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
+  rqrcode (3.2.0) sha256=64c1494ca6bb67d731330f38b50e3fd09eeab4f5dcd04b608e21218d1d0b9542
+  rqrcode_core (2.1.0) sha256=f303b85df89c1b8fc5ee8dc19808c9dc4330e6329b660d99d4a8cbb36ca13051
   rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
   rspec-core (3.13.6) sha256=a8823c6411667b60a8bca135364351dda34cd55e44ff94c4be4633b37d828b2d
   rspec-expectations (3.13.5) sha256=33a4d3a1d95060aea4c94e9f237030a8f9eae5615e9bd85718fe3a09e4b58836

@@ -94,12 +94,12 @@ module BitcoinSimpleWallet
       @out.puts "Balance: #{balance} sats (#{Amount.format_btc(balance)} BTC)"
     end
 
-    # Prints the receiving address and an ASCII QR code of it (no block
-    # glyphs or ANSI codes: safe on any terminal encoding).
+    # Prints the receiving address and an ANSI QR code (forced white
+    # background, black modules) of it.
     def show_receive
       address = receiving_address
       @out.puts "Address: #{address}"
-      @out.puts QrAscii.render(address)
+      @out.puts Qr.render(address)
     end
 
     def run_send(args)

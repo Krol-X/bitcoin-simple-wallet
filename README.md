@@ -4,7 +4,7 @@ A minimal Bitcoin signet wallet for the command line, with one-shot commands and
 Generates a key, shows the address and balance, builds and broadcasts
 P2WPKH transactions via the mempool.space API.
 
-> **v2** is the current development line: same feature set as
+> **v2.0.1** is the current development line: same feature set as
 > [`v1.0`](https://github.com/Krol-X/bitcoin-simple-wallet/tree/v1.0) (encrypted storage, signet send flow),
 > rebuilt on bitcoinrb with a provider-injected Esplora API, BIP-84 derivation and PSBT signing.
 
@@ -35,10 +35,10 @@ Layered, provider-agnostic design:
 Shell:
 
 ```bash
-bundle exec exe/bitcoin_simple_wallet                  # interactive mode (REPL)
-bundle exec exe/bitcoin_simple_wallet -a               # create/unlock wallet, address + balance (sats)
-bundle exec exe/bitcoin_simple_wallet -s ADDRESS 0.001 # send 0.001 sBTC (segwit, hourFee)
-bundle exec exe/bitcoin_simple_wallet -h               # help
+bundle exec ruby exe/bitcoin_simple_wallet                  # interactive mode (REPL)
+bundle exec ruby exe/bitcoin_simple_wallet -a               # create/unlock wallet, address + balance (sats)
+bundle exec ruby exe/bitcoin_simple_wallet -s ADDRESS 0.001 # send 0.001 sBTC (segwit, hourFee)
+bundle exec ruby exe/bitcoin_simple_wallet -h               # help
 ```
 
 Inside the REPL: `balance` (address + balance), `receive` (address + ASCII QR code),

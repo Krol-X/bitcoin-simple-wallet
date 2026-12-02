@@ -1,15 +1,11 @@
 # frozen_string_literal: true
 
 module BitcoinSimpleWallet
-  # Builds and signs a single receiving-wallet P2WPKH transaction spending
-  # the wallet's own UTXOs (PSBT flow), and returns its raw hex.
+  # Builds, signs and serializes the wallet's P2WPKH transaction (PSBT flow),
+  # returning raw hex. Spends UTXOs sent to the wallet's own first receiving
+  # address, so the prevout scriptPubkey is identical for every input.
   #
-  # The wallet only ever spends UTXOs sent to its own first receiving
-  # address, so the prevout scriptPubkey is the same for every input.
-  #
-  # Consumes a SendPlan (the "payment order" produced by the planning
-  # phase); the plan is read-only and carries everything that ends up
-  # on the wire.
+  # Consumes the SendPlan produced by the planning phase (read-only).
   class TransactionBuilder
     def initialize(receiving:)
       @receiving = receiving
@@ -26,8 +22,7 @@ module BitcoinSimpleWallet
 
     private
 
-    # Builds the unsigned PSBT for +plan+ with every input's prevout
-    # attached (witness_utxo), ready to be signed.
+    # Unsigned PSBT for +plan+ with every prevout attached (witness_utxo).
     def unsigned_psbt(plan, input_script)
       inputs = build_inputs(plan.selected)
       outputs = build_outputs(plan.amount_sats, plan.change_sats, plan.recipient_script, plan.change_script)

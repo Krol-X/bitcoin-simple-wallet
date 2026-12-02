@@ -10,9 +10,8 @@ module BitcoinSimpleWallet
   #   2. execution (bitcoinrb/PSBT): build the transaction, sign it,
   #      extract the raw payload -> TransactionBuilder.
   #
-  # This object is the immutable message between the phases. It is a plain
-  # value object (Data.define): easy to pass around, compare and inspect,
-  # and impossible to mutate by accident once the plan has been made.
+  # The immutable message between the phases — a plain value object
+  # (Data.define), cheap to inspect, impossible to half-mutate once built.
   #
   # +receiving+ is the key the wallet signs its own P2WPKH inputs with;
   # the rest is exactly what ends up on the wire.

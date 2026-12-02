@@ -1,7 +1,8 @@
 {
+  "line_ending": "enforce_lf",
   "languages": {
     "Ruby": {
-      "language_servers": ["ruby-lsp", "rubocop", "!solargraph", "..."],
+      "language_servers": ["ruby-lsp", "rubocop", "!solargraph"],
       "formatter": "language_server",
       "format_on_save": "on"
     }

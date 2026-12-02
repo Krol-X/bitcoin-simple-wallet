@@ -11,21 +11,23 @@ GEM
     ast (2.4.3)
     base32 (0.3.4)
     base64 (0.2.0)
-    bech32 (1.5.1)
+    bech32 (1.7.0)
       thor (>= 1.1.0)
-    bip-schnorr (0.7.1)
-      ecdsa_ext (~> 0.5.2)
-    bitcoinrb (1.15.0)
+    bigdecimal (4.1.3)
+    bip-schnorr (0.8.0)
+      ecdsa_ext (~> 0.6.0)
+    bitcoinrb (1.16.0)
       base32 (>= 0.3.4)
       base64 (~> 0.2.0)
-      bech32 (>= 1.5.0)
-      bip-schnorr (>= 0.7.0)
+      bech32 (>= 1.6.0)
+      bigdecimal
+      bip-schnorr (>= 0.8.0)
       dnsruby (= 1.73.0)
-      ecdsa_ext (~> 0.5.1)
+      ecdsa_ext (~> 0.6.0)
       logger
       merkle (= 1.0.0)
       murmurhash3 (~> 0.1.7)
-      secp256k1rb (= 0.8.0)
+      secp256k1rb (= 0.8.1)
       siphash
     debug (1.11.1)
       irb (~> 1.10)
@@ -36,7 +38,7 @@ GEM
       logger (~> 1.6)
       simpleidn (~> 0.2.1)
     ecdsa (1.2.0)
-    ecdsa_ext (0.5.2)
+    ecdsa_ext (0.6.0)
       ecdsa (~> 1.2.0)
     erb (6.0.7)
     ffi (1.17.4)
@@ -124,7 +126,7 @@ GEM
       prism (>= 1.2, < 2.0)
       rbs (>= 3, < 5)
     ruby-progressbar (1.13.0)
-    secp256k1rb (0.8.0)
+    secp256k1rb (0.8.1)
       ffi (>= 1.16.3)
     simpleidn (0.2.3)
     siphash (0.0.1)
@@ -164,15 +166,16 @@ CHECKSUMS
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base32 (0.3.4) sha256=cb9810ab7c79862ed6ead254b3a44fa2535d088396cd412eef38bdc206055aba
   base64 (0.2.0) sha256=0f25e9b21a02a0cc0cea8ef92b2041035d39350946e8789c562b2d1a3da01507
-  bech32 (1.5.1) sha256=812fa2b2bfc0d77145eb508d12a94a0f2c605e72687f0bedf42dbf31db2f10da
-  bip-schnorr (0.7.1) sha256=737f579966df7cffaf7bff0c05dd00e5f806b8f287a3bb4b7e2c4e6ce673c1a6
+  bech32 (1.7.0) sha256=60d5f053185c5e1f9c02721ba5b42f134a1d8c6a4e63aa97c0bd8adcd9f46bcf
+  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bip-schnorr (0.8.0) sha256=c5e455559c66933a079ab966c028e7964913056d4e8c6c2a9557493bd7f20d0d
   bitcoin_simple_wallet (0.1.0)
-  bitcoinrb (1.15.0) sha256=c6becb4c56de97e0e1bd77938dc537c9010de7c73d5bffb46ceeed7bdae0b748
+  bitcoinrb (1.16.0) sha256=8bc83d0d703fd8c65f823340045646082bc33d97bbadaaf5f1d69f7cd46acddc
   debug (1.11.1) sha256=2e0b0ac6119f2207a6f8ac7d4a73ca8eb4e440f64da0a3136c30343146e952b6
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   dnsruby (1.73.0) sha256=39c00478371e7012fa9421dc0557a9fb9f339a30121fb62e75c5aacb79d1f11a
   ecdsa (1.2.0) sha256=b8f7c9541b6c587cbe37e705a1b76be6dc1e85336aa23ac3cf2f07b038bcec55
-  ecdsa_ext (0.5.2) sha256=d6bf1688dadb0b7f977b01cade4585ce41bd52c3ea296cb5d28e2554b3a950bd
+  ecdsa_ext (0.6.0) sha256=28ebc62de674bd656abf3bde2de41afc63ff9d93acbb16a37be7314162fd799e
   erb (6.0.7) sha256=c5ca6dc25b0ef974a44dc8f59fe847577122483b1968a38dec305c60bf91ee92
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
@@ -217,7 +220,7 @@ CHECKSUMS
   rubocop-rspec (3.11.0) sha256=3be37ecf0330634f4e53e0491ed71424daf004e33120bb6c7c5e17d67267c091
   ruby-lsp (0.26.11) sha256=4cc8f1587237ff8c9031680b5491df901a82559eeaa1ae96863ffe700b32583d
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
-  secp256k1rb (0.8.0) sha256=a9dfdaf85bb452f0964d693f19fbb1cba14f684df086e194f2dadca7512a8ca1
+  secp256k1rb (0.8.1) sha256=f10bea417dbeb2ba3f3370b6cb2f427b5af31412e591931b9cc4385062688cec
   simpleidn (0.2.3) sha256=08ce96f03fa1605286be22651ba0fc9c0b2d6272c9b27a260bc88be05b0d2c29
   siphash (0.0.1) sha256=407ef07756b0cf9bdbd37fd27b962d2cae64dfdd038f697bb67c57c0d49a45f4
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73

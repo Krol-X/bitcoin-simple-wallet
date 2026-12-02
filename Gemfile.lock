@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    bitcoin_simple_wallet (2.0.0)
+    bitcoin_simple_wallet (2.0.1)
       bitcoinrb (~> 1.16)
       rqrcode (~> 3.0)
       zeitwerk (~> 2.8)
@@ -175,7 +175,7 @@ CHECKSUMS
   bech32 (1.7.0) sha256=60d5f053185c5e1f9c02721ba5b42f134a1d8c6a4e63aa97c0bd8adcd9f46bcf
   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
   bip-schnorr (0.8.0) sha256=c5e455559c66933a079ab966c028e7964913056d4e8c6c2a9557493bd7f20d0d
-  bitcoin_simple_wallet (2.0.0)
+  bitcoin_simple_wallet (2.0.1)
   bitcoinrb (1.16.0) sha256=8bc83d0d703fd8c65f823340045646082bc33d97bbadaaf5f1d69f7cd46acddc
   chunky_png (1.4.0) sha256=89d5b31b55c0cf4da3cf89a2b4ebc3178d8abe8cbaf116a1dba95668502fdcfe
   debug (1.11.1) sha256=2e0b0ac6119f2207a6f8ac7d4a73ca8eb4e440f64da0a3136c30343146e952b6

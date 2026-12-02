@@ -74,10 +74,12 @@ RSpec.describe BitcoinSimpleWallet::Interactive do
     expect(out.string).to include("Balance: 2000 sats (0.00002 BTC)")
   end
 
-  it "shows only the address for 'receive'" do
+  it "shows the address and an ASCII QR code for 'receive'" do
     let_script = StringIO.new("receive\nquit\n")
     described_class.new(wallet: wallet, out: out, err: err, input: let_script).run
     expect(out.string).to include("Address: tb1qexampleaddress")
+    expect(out.string).to include("##")
+    expect(out.string.lines.count { |line| line.include?("##") }).to be > 10
     expect(out.string).not_to include("Balance:")
   end
 

@@ -16,17 +16,15 @@ Gem::Specification.new do |spec|
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/Krol-X/bitcoin-simple-wallet"
 
-  gemspec = File.basename(__FILE__)
-  spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|
-    ls.readlines("\x0", chomp: true).reject do |f|
-      (f == gemspec) ||
-        f.start_with?(*%w[bin/ Gemfile .gitignore .rspec spec/ .github/ .rubocop.yml])
-    end
-  end
+  # Checkout-agnostic file list: works without .git (Docker build context,
+  # archive handoffs), no git binary needed.
+  spec.files = Dir.glob(%w[exe/* lib/**/* LICENSE.txt README.md], File::FNM_DOTMATCH)
+                  .select { |f| File.file?(f) }
   spec.bindir = "exe"
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "bitcoinrb", "~> 1.15"
+  spec.add_dependency "bitcoinrb", "~> 1.16"
+  spec.add_dependency "rqrcode", "~> 3.0"
   spec.add_dependency "zeitwerk", "~> 2.8"
 end
